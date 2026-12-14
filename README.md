@@ -65,7 +65,7 @@ The included `Dockerfile` runs on Hugging Face Spaces (Docker, port 7860) or Ren
 pytest -q
 ```
 
-19 tests cover the quote and number checks, change detection, plan sanitising, the injection guard, the full demo pipeline, the HTTP client against a local fake OpenAI-compatible server (including JSON retry and caching), and a click-through of the Streamlit app.
+21 tests cover the quote and number checks, change detection, plan sanitising, the injection guard, HTML escaping in the UI, the full demo pipeline, the HTTP client against a local fake OpenAI-compatible server (including JSON retry and caching), and a click-through of the Streamlit app.
 
 ## Project layout
 

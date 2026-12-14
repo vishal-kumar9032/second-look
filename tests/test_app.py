@@ -9,7 +9,7 @@ APP = str(Path(__file__).resolve().parent.parent / "app.py")
 def test_app_demo_flow():
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert not at.exception
-    next(b for b in at.button if b.label == "Propose a research plan").click().run()
+    next(b for b in at.button if b.label.startswith("Propose a research plan")).click().run()
     assert at.session_state.stage == "plan" and not at.exception
     next(b for b in at.button if b.label == "Approve plan and run the scan").click().run()
     assert at.session_state.stage == "review" and not at.exception

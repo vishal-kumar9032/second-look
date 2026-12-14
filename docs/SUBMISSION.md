@@ -39,7 +39,7 @@ Second Look runs a weekly competitor scan in four steps:
 It never emails, posts or changes anything. Hidden text that tries to instruct AI readers is flagged and ignored.
 
 ### How we built it
-Python with a small, explicit agent loop (no heavy framework), Streamlit for the interface, Beautiful Soup for page cleaning and Pydantic for strict JSON shapes. The model layer speaks to any OpenAI-compatible endpoint, so it runs on Groq's free tier (Llama 3.1 8B for extraction and review, Llama 3.3 70B for insights), OpenRouter free models, Google AI Studio's free tier or local Ollama. A replay mode with fictional companies lets judges run the whole flow offline with no key. 19 automated tests cover the checks, the pipeline, the HTTP client and the app itself.
+Python with a small, explicit agent loop (no heavy framework), Streamlit for the interface, Beautiful Soup for page cleaning and Pydantic for strict JSON shapes. The model layer speaks to any OpenAI-compatible endpoint, so it runs on Groq's free tier (Llama 3.1 8B for extraction and review, Llama 3.3 70B for insights), OpenRouter free models, Google AI Studio's free tier or local Ollama. A replay mode with fictional companies lets judges run the whole flow offline with no key. 21 automated tests cover the checks, the pipeline, the HTTP client and the app itself.
 
 ### Challenges we ran into
 - Small free models sometimes copy a quote with the wrong number. Fuzzy quote matching alone let these through, so we added a separate number check against the page.

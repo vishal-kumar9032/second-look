@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "category": "pricing",
+      "statement": "Quillbooks has a Free Forever plan for up to 3 clients.",
+      "quote": "The Free Forever plan covers up to 3 clients."
+    },
+    {
+      "category": "pricing",
+      "statement": "Quillbooks Plus costs $15 per month.",
+      "quote": "Plus is $15 per month with unlimited clients."
+    }
+  ]
+}

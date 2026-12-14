@@ -1,0 +1,24 @@
+{
+  "reviews": [
+    {
+      "insight_id": "I1",
+      "support": "strong",
+      "note": "Both the old and new Pro prices and both AI features are quoted from LedgerLeaf's own pages."
+    },
+    {
+      "insight_id": "I2",
+      "support": "strong",
+      "note": "The end date appears on both Quillbooks' pricing page and its blog."
+    },
+    {
+      "insight_id": "I3",
+      "support": "partial",
+      "note": "The hiring is real, but 'selling into India' is a guess from job ads."
+    },
+    {
+      "insight_id": "I4",
+      "support": "weak",
+      "note": "This rests only on PayNest's own marketing claim; it is not evidence of market share."
+    }
+  ]
+}

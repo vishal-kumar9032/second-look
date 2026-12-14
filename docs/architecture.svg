@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#333;stroke-width:1.6;rx:10}
+      .llm{fill:#eef4ff;stroke:#3b6fd8}
+      .code{fill:#f1f8ee;stroke:#3c8c3c}
+      .human{fill:#fff4e0;stroke:#d08700;stroke-width:2.4}
+      .t{font-size:15px;font-weight:bold;fill:#111}
+      .s{font-size:12px;fill:#444}
+      .ln{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#fafafa"/>
+  <text x="30" y="38" font-size="22" font-weight="bold">Second Look: architecture</text>
+  <text x="30" y="60" class="s">Blue = free model call · Green = plain code (no model) · Orange = founder decides</text>
+
+  <!-- row 1 -->
+  <rect x="30" y="90" width="170" height="80" class="box human"/>
+  <text x="45" y="118" class="t">Founder brief</text>
+  <text x="45" y="138" class="s">company, question,</text>
+  <text x="45" y="154" class="s">competitor page URLs</text>
+
+  <rect x="240" y="90" width="170" height="80" class="box llm"/>
+  <text x="255" y="118" class="t">1. Plan</text>
+  <text x="255" y="138" class="s">fast model proposes pages</text>
+  <text x="255" y="154" class="s">and focus; no invented URLs</text>
+
+  <rect x="450" y="90" width="190" height="80" class="box human"/>
+  <text x="465" y="118" class="t">Checkpoint 1</text>
+  <text x="465" y="138" class="s">founder ticks, edits, adds</text>
+  <text x="465" y="154" class="s">pages. Nothing fetched before</text>
+
+  <rect x="680" y="90" width="200" height="80" class="box code"/>
+  <text x="695" y="118" class="t">2. Fetch</text>
+  <text x="695" y="138" class="s">approved URLs only, robots.txt,</text>
+  <text x="695" y="154" class="s">unchanged pages skipped (hash)</text>
+
+  <rect x="920" y="90" width="250" height="80" class="box code"/>
+  <text x="935" y="118" class="t">Injection guard</text>
+  <text x="935" y="138" class="s">flags text aimed at AI; page text</text>
+  <text x="935" y="154" class="s">is wrapped as data, never obeyed</text>
+
+  <!-- row 2 -->
+  <rect x="920" y="230" width="250" height="80" class="box llm"/>
+  <text x="935" y="258" class="t">3. Extract facts</text>
+  <text x="935" y="278" class="s">fast model, one call per changed</text>
+  <text x="935" y="294" class="s">page; each fact needs a quote</text>
+
+  <rect x="650" y="230" width="230" height="80" class="box code"/>
+  <text x="665" y="258" class="t">4. Verify</text>
+  <text x="665" y="278" class="s">quote must be on the page; numbers</text>
+  <text x="665" y="294" class="s">must match. Failures held back</text>
+
+  <rect x="400" y="230" width="210" height="80" class="box code"/>
+  <text x="415" y="258" class="t">5. Compare</text>
+  <text x="415" y="278" class="s">vs last scan: new, changed,</text>
+  <text x="415" y="294" class="s">unchanged, really gone</text>
+
+  <rect x="140" y="230" width="220" height="80" class="box llm"/>
+  <text x="155" y="258" class="t">6. Insights</text>
+  <text x="155" y="278" class="s">smart model, must cite fact IDs;</text>
+  <text x="155" y="294" class="s">skipped if nothing changed</text>
+
+  <!-- row 3 -->
+  <rect x="140" y="370" width="220" height="90" class="box llm"/>
+  <text x="155" y="398" class="t">7. Second look</text>
+  <text x="155" y="418" class="s">critic rates support strong /</text>
+  <text x="155" y="434" class="s">partial / weak; code caps the</text>
+  <text x="155" y="450" class="s">confidence to match</text>
+
+  <rect x="400" y="370" width="250" height="90" class="box human"/>
+  <text x="415" y="398" class="t">Checkpoint 2</text>
+  <text x="415" y="418" class="s">founder accepts, edits or rejects</text>
+  <text x="415" y="434" class="s">each insight and writes the call.</text>
+  <text x="415" y="450" class="s">Review time is measured</text>
+
+  <rect x="690" y="370" width="220" height="90" class="box code"/>
+  <text x="705" y="398" class="t">8. Memo + report</text>
+  <text x="705" y="418" class="s">only accepted insights, with</text>
+  <text x="705" y="434" class="s">quotes and links; calls, tokens,</text>
+  <text x="705" y="450" class="s">time saved</text>
+
+  <rect x="950" y="370" width="220" height="90" class="box code"/>
+  <text x="965" y="398" class="t">Local store (JSON)</text>
+  <text x="965" y="418" class="s">snapshot for next week's diff,</text>
+  <text x="965" y="434" class="s">decision log, model cache.</text>
+  <text x="965" y="450" class="s">Nothing sent anywhere</text>
+
+  <path d="M200 130 H235" class="ln"/>
+  <path d="M410 130 H445" class="ln"/>
+  <path d="M640 130 H675" class="ln"/>
+  <path d="M880 130 H915" class="ln"/>
+  <path d="M1045 170 V225" class="ln"/>
+  <path d="M920 270 H885" class="ln"/>
+  <path d="M650 270 H615" class="ln"/>
+  <path d="M400 270 H365" class="ln"/>
+  <path d="M250 310 V365" class="ln"/>
+  <path d="M360 415 H395" class="ln"/>
+  <path d="M650 415 H685" class="ln"/>
+  <path d="M910 415 H945" class="ln"/>
+
+  <text x="30" y="510" class="s">Models: any OpenAI-compatible free endpoint. Groq free tier (llama-3.1-8b-instant, llama-3.3-70b-versatile), OpenRouter ":free",</text>
+  <text x="30" y="528" class="s">Google AI Studio free tier, or local Ollama. Demo mode replays recorded answers offline. Typical run: 9 calls, about 6,000 tokens.</text>
+</svg>

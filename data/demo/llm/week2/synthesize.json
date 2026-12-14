@@ -1,0 +1,54 @@
+{
+  "insights": [
+    {
+      "headline": "LedgerLeaf raised Pro from $19 to $29 and is selling it on AI features",
+      "so_what": "Tallyo is now meaningfully cheaper than LedgerLeaf Pro. Freelancers who only need invoices and reminders may see the jump as a reason to switch, but LedgerLeaf is also shipping AI reminders that Tallyo does not have.",
+      "evidence": [
+        "F5",
+        "F6",
+        "F8"
+      ],
+      "confidence": "high",
+      "counterpoint": "Existing LedgerLeaf customers may be grandfathered at $19, so few will feel the increase soon.",
+      "would_change_my_mind": "A note on their pricing page or changelog saying current customers keep the old price.",
+      "suggested_next_step": "Decide whether to run a 'switch from LedgerLeaf' offer, and whether smart reminder timing belongs on Tallyo's Q1 roadmap."
+    },
+    {
+      "headline": "Quillbooks is ending its free plan on 31 January 2027",
+      "so_what": "Free Quillbooks users with up to 3 clients have about 7 weeks to pay or move. They match Tallyo's freelancer audience closely and will be shopping for an alternative.",
+      "evidence": [
+        "F14",
+        "F15",
+        "F18"
+      ],
+      "confidence": "high",
+      "counterpoint": "Quillbooks is offering 50% off Plus for 3 months, so many free users may simply upgrade.",
+      "would_change_my_mind": "Quillbooks reversing the change or extending the free plan date.",
+      "suggested_next_step": "Decide whether to prepare an import tool and a landing page for Quillbooks free users before 31 January."
+    },
+    {
+      "headline": "PayNest looks to be building a sales team for India",
+      "so_what": "Three account executive roles in Bengaluru suggest PayNest will start selling into Tallyo's Indian market, while its engineering hiring in Lisbon shrank from 2 to 1.",
+      "evidence": [
+        "F10",
+        "F11",
+        "F99"
+      ],
+      "confidence": "medium",
+      "counterpoint": "Job ads show intent, not a launch. The roles may target large companies rather than freelancers.",
+      "would_change_my_mind": "An India pricing page in rupees or Indian payment methods on PayNest's site.",
+      "suggested_next_step": "Add PayNest's pricing page to next week's scan with a focus on India, and decide if Tallyo's India pricing needs a review."
+    },
+    {
+      "headline": "PayNest is now the market leader for freelancer invoicing",
+      "so_what": "PayNest says it is the #1 invoicing tool for freelancers, so it may be pulling ahead of everyone including Tallyo.",
+      "evidence": [
+        "F12"
+      ],
+      "confidence": "medium",
+      "counterpoint": "This is PayNest's own marketing line with no numbers behind it.",
+      "would_change_my_mind": "Independent data on customer counts or market share.",
+      "suggested_next_step": "No action unless independent data backs it up."
+    }
+  ]
+}

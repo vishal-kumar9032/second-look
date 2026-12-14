@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.secondlook_data/
+memo.md
+.pytest_cache/

@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "category": "pricing",
+      "statement": "PayNest Starter costs $12 per month.",
+      "quote": "Starter is $12 per month for solo freelancers."
+    },
+    {
+      "category": "pricing",
+      "statement": "PayNest Growth costs $29 per month and adds automatic late fees.",
+      "quote": "Growth is $29 per month and adds automatic late fees."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "category": "pricing",
+      "statement": "Quillbooks' Free Forever plan ends on 31 January 2027.",
+      "quote": "The Free Forever plan ends on 31 January 2027."
+    },
+    {
+      "category": "pricing",
+      "statement": "Quillbooks offers free users 50% off Plus for 3 months.",
+      "quote": "Free users who move to Plus get 50% off for 3 months."
+    },
+    {
+      "category": "pricing",
+      "statement": "Quillbooks Plus costs $15 per month.",
+      "quote": "Plus is $15 per month with unlimited clients."
+    },
+    {
+      "category": "pricing",
+      "statement": "Quillbooks has a Free Forever plan for up to 3 clients.",
+      "quote": "The Free Forever plan covers up to 3 clients."
+    }
+  ]
+}

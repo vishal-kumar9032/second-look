@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "category": "positioning",
+      "statement": "Quillbooks is retiring its free plan to focus on paying teams.",
+      "quote": "We are retiring the Free Forever plan on 31 January 2027 to focus on paying teams."
+    },
+    {
+      "category": "partnership",
+      "statement": "Quillbooks connects to Stripe for card payments.",
+      "quote": "Quillbooks now connects to Stripe so clients can pay invoices by card."
+    }
+  ]
+}

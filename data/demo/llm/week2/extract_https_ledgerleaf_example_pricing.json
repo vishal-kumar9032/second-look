@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "category": "pricing",
+      "statement": "LedgerLeaf's Free plan allows up to 5 invoices per month.",
+      "quote": "Send up to 5 invoices per month. No card needed."
+    },
+    {
+      "category": "pricing",
+      "statement": "LedgerLeaf Pro costs $29 per month.",
+      "quote": "Pro costs $29 per month, billed monthly."
+    },
+    {
+      "category": "product",
+      "statement": "LedgerLeaf Pro now includes AI receipt scanning.",
+      "quote": "Unlimited invoices, automatic payment reminders and AI receipt scanning."
+    },
+    {
+      "category": "pricing",
+      "statement": "LedgerLeaf Team costs $59 per month for up to 5 users.",
+      "quote": "Team costs $59 per month for up to 5 users."
+    }
+  ]
+}

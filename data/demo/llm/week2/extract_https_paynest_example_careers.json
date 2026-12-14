@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "category": "hiring",
+      "statement": "PayNest is hiring 3 account executives in Bengaluru for an India team.",
+      "quote": "We are hiring 3 account executives in Bengaluru to build our India team."
+    },
+    {
+      "category": "hiring",
+      "statement": "PayNest is hiring 1 backend engineer in Lisbon.",
+      "quote": "We are hiring 1 backend engineer in Lisbon."
+    }
+  ]
+}

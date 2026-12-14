@@ -1,0 +1,9 @@
+{
+  "claims": [
+    {
+      "category": "partnership",
+      "statement": "Quillbooks connects to Stripe for card payments.",
+      "quote": "Quillbooks now connects to Stripe so clients can pay invoices by card."
+    }
+  ]
+}

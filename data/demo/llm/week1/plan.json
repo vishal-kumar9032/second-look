@@ -1,0 +1,46 @@
+{
+  "goal": "Spot pricing, product and hiring moves at LedgerLeaf, PayNest and Quillbooks that could affect Tallyo's pricing or roadmap this month.",
+  "targets": [
+    {
+      "name": "LedgerLeaf",
+      "urls": [
+        "https://ledgerleaf.example/pricing",
+        "https://ledgerleaf.example/changelog"
+      ],
+      "focus": [
+        "pricing",
+        "product launches"
+      ]
+    },
+    {
+      "name": "PayNest",
+      "urls": [
+        "https://paynest.example/pricing",
+        "https://paynest.example/careers",
+        "https://paynest.example/blog"
+      ],
+      "focus": [
+        "pricing",
+        "hiring",
+        "positioning"
+      ]
+    },
+    {
+      "name": "Quillbooks",
+      "urls": [
+        "https://quillbooks.example/pricing",
+        "https://quillbooks.example/blog"
+      ],
+      "focus": [
+        "pricing",
+        "free plan",
+        "product launches"
+      ]
+    }
+  ],
+  "rationale": "Pricing pages show direct threats to Tallyo's plans, changelogs and blogs show launches, and careers pages hint at new markets.",
+  "suggested_extra_pages": [
+    "LedgerLeaf careers page",
+    "Quillbooks changelog"
+  ]
+}

@@ -24,7 +24,7 @@ Every week a founder opens competitors' pricing pages, changelogs, blogs and car
 ## Try it in 1 minute (no key, no network)
 
 ```bash
-git clone <repo-url> second-look && cd second-look
+git clone https://github.com/vishal-kumar9032/second-look && cd second-look
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py

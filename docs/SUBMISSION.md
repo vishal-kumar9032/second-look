@@ -12,7 +12,7 @@ A competitor-watch agent for founders that reads the pages you approve, checks e
 python, streamlit, groq, llama, ollama, openrouter, gemini, beautifulsoup, pydantic, pytest, docker
 
 ## Try it out
-- Code: [FILL: public GitHub repo link]
+- Code: https://github.com/vishal-kumar9032/second-look
 - Live demo: [FILL: Hugging Face Space or Render link], or run locally in 1 minute with `streamlit run app.py` (demo mode needs no key)
 
 ## Video demo

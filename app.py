@@ -51,7 +51,7 @@ def html(markup: str) -> None:
 
 # ================================================================== sidebar
 with st.sidebar:
-    st.markdown("### ⚙️ Settings")
+    html('<div class="sl-side-h">Model</div>')
     provider_label = st.selectbox("Model provider", list(PROVIDERS), key="provider_label")
     provider = PROVIDERS[provider_label]
     preset = PRESETS[provider]
@@ -67,20 +67,19 @@ with st.sidebar:
             fast_model = st.text_input("Fast model (extraction, review)", preset["fast"])
             smart_model = st.text_input("Smart model (insights)", preset["smart"])
     st.caption(f"🆓 {preset['plan']}. No paid models are used.")
+    html('<div class="sl-side-h">Scan settings</div>')
+    max_pages = st.slider("Page budget per scan", 3, 30, 12)
     baseline = st.number_input(
         "Your manual time for this task (min)", 10, 600, 95,
         help="How long checking these pages and writing a memo takes you by hand.")
-    max_pages = st.slider("Page budget per scan", 3, 30, 12)
     st.button("↺ Start over", on_click=reset, width="stretch")
-    st.divider()
-    st.markdown(
-        "**How it stays trustworthy**\n\n"
-        "- Reads only pages you approve\n"
-        "- Every fact needs a quote found on the page\n"
-        "- Numbers are checked against the page\n"
-        "- Text aimed at AI on a page is flagged and ignored\n"
-        "- It never emails, posts or contacts anyone"
-    )
+    html('<div class="sl-side-h">How it stays trustworthy</div>'
+         '<ul class="sl-trust">'
+         "<li>✅ Reads only pages you approve</li>"
+         "<li>✅ Every fact needs a quote found on the page</li>"
+         "<li>✅ Numbers are checked against the page</li>"
+         "<li>🛡️ Text aimed at AI on a page is flagged and ignored</li>"
+         "<li>✉️ It never emails, posts or contacts anyone</li></ul>")
 
 if ss.get("agent_provider") != provider:
     ss.pop("agent", None)  # a new provider needs a new agent
@@ -103,8 +102,10 @@ def get_agent() -> Agent:
 
 
 # ================================================================== header
-html(ui.hero())
+html(ui.topbar("Demo mode · offline" if provider == "demo" else provider_label, provider == "demo"))
 html(ui.stepper(STAGES.index(ss.stage)))
+
+
 
 
 # ================================================================== 1. brief
@@ -112,37 +113,47 @@ def render_brief() -> None:
     demo = provider == "demo"
     base = ss.get("brief") or (demo_brief() if demo else FounderBrief(
         company="", one_liner="", competitors=[Competitor(name="", urls=[])]))
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        st.subheader("Who are you watching?")
-        if demo:
-            st.info("**Demo mode.** Three fictional competitors on reserved .example sites, with recorded "
-                    "model answers, so it runs free and offline. Pick a free provider in the sidebar to "
-                    "scan real public pages.", icon="🧪")
-        c1, c2 = st.columns(2)
-        company = c1.text_input("Your company", base.company, disabled=demo)
-        one_liner = c2.text_input("What it does", base.one_liner, disabled=demo)
-        customers = c1.text_input("Your customers", base.customers, disabled=demo)
-        question = c2.text_input("What you want to know", base.question, disabled=demo)
-        comp_df = st.data_editor(
-            pd.DataFrame([{"Competitor": c.name, "Public pages": ", ".join(c.urls)} for c in base.competitors]),
-            num_rows="dynamic", width="stretch", disabled=demo, key="comp_editor",
-            column_config={
-                "Competitor": st.column_config.TextColumn(width="small"),
-                "Public pages": st.column_config.TextColumn(
-                    "Public page URLs (comma separated)", help="Pricing, changelog, blog, careers…"),
-            },
-        )
-        go = st.button("Propose a research plan  →", type="primary")
-    with right:
-        html('<div class="sl-card"><b>What happens next</b><ol class="sl-muted" style="margin:8px 0 0 0">'
-             "<li>The agent drafts a plan. <b>You approve it</b> before anything is read.</li>"
-             "<li>It reads the pages, quotes every fact and checks each quote in code.</li>"
-             "<li>It compares with last week and drafts insights, then gives them a second look.</li>"
-             "<li><b>You decide</b> what each change means. Only your accepted calls reach the memo.</li>"
-             "</ol></div>")
-        html('<div class="sl-card"><b>Typical cost</b><div class="sl-muted">About 9 free model calls and '
-             "6,000 tokens for 7 pages. Pages that didn't change cost nothing.</div></div>")
+    html(ui.section(1, "Who are you watching?",
+                    "Tell the agent about your company and the public pages of the competitors you track."))
+    if demo:
+        html(ui.banner("blue", "🧪", "Demo mode",
+                       "Three fictional competitors on reserved .example sites, with recorded model answers, "
+                       "so it runs free and offline. Pick a free provider in the sidebar to scan real public pages."))
+    main, rail = st.columns([7, 4], gap="large")
+    with main:
+        with st.container(border=True):
+            html(ui.card_title("🏢", "Your company", "Used to judge what each change means for you"))
+            c1, c2 = st.columns(2)
+            company = c1.text_input("Company name", base.company, disabled=demo)
+            one_liner = c2.text_input("What it does", base.one_liner, disabled=demo)
+            customers = c1.text_input("Your customers", base.customers, disabled=demo)
+            question = c2.text_input("What you want to know", base.question, disabled=demo)
+        with st.container(border=True):
+            html(ui.card_title("🎯", "Competitors to watch", "Pricing, changelog, blog and careers pages work best"))
+            comp_df = st.data_editor(
+                pd.DataFrame([{"Competitor": c.name, "Public pages": ", ".join(c.urls)} for c in base.competitors]),
+                num_rows="dynamic", width="stretch", disabled=demo, key="comp_editor", hide_index=True,
+                column_config={
+                    "Competitor": st.column_config.TextColumn(width="small"),
+                    "Public pages": st.column_config.TextColumn(
+                        "Public page URLs (comma separated)", help="Pricing, changelog, blog, careers…"),
+                },
+            )
+        go = st.button("Propose a research plan  →", type="primary", width="stretch")
+    with rail:
+        with st.container(border=True):
+            html(ui.card_title("🧭", "How a scan works"))
+            html(ui.steps_list([
+                ("1", "The agent drafts a research plan.", False),
+                ("✋", "<b>You approve the plan</b> before any page is read.", True),
+                ("2", "It reads the pages, quotes every fact and checks each quote in code.", False),
+                ("3", "It compares with last week, drafts insights and gives them a second look.", False),
+                ("✋", "<b>You decide</b> on each insight. Only your calls reach the memo.", True),
+            ]))
+        with st.container(border=True):
+            html(ui.card_title("🆓", "Cost of a scan"))
+            html(ui.kv([("Model calls", "about 9, all free"), ("Tokens", "about 6,000"),
+                        ("Pages in demo", "7"), ("Unchanged pages", "cost nothing")]))
     if not go:
         return
     comps = []
@@ -171,32 +182,50 @@ def render_brief() -> None:
 # ================================================================== 2. plan (checkpoint 1)
 def render_plan() -> None:
     plan: Plan = ss.plan
+    html(ui.section(2, "Approve the research plan",
+                    "This is the first human checkpoint. Nothing is read until you approve."))
     html(ui.checkpoint("Checkpoint 1 · your approval is needed",
-                       "Nothing is read until you approve. Untick pages you don't want read, edit the "
-                       "focus, or add a page."))
-    html(f'<div class="sl-card"><b>Goal</b><br>{ui.esc(plan.goal)}'
-         f'<div class="sl-muted" style="margin-top:6px">{ui.esc(plan.rationale)}</div></div>')
-    rows = [{"Read": True, "Competitor": t.name, "URL": u, "Focus": ", ".join(t.focus)}
-            for t in plan.targets for u in t.urls]
-    edited = st.data_editor(
-        pd.DataFrame(rows), num_rows="dynamic", width="stretch", key="plan_editor",
-        column_config={
-            "Read": st.column_config.CheckboxColumn(width="small"),
-            "Competitor": st.column_config.TextColumn(width="small"),
-            "URL": st.column_config.TextColumn(width="medium"),
-            "Focus": st.column_config.TextColumn(width="medium"),
-        },
-    )
-    if plan.suggested_extra_pages:
-        html('<div class="sl-muted">The agent suggests you could also add: '
-             + "".join(ui.badge(p, "b-gray") for p in plan.suggested_extra_pages) + "</div>")
-    n_pages = int(edited["Read"].fillna(False).astype(bool).sum()) if len(edited) else 0
-    st.caption(f"{n_pages} pages selected, page budget {max_pages}.")
-    c1, c2, _ = st.columns([2, 1, 3])
-    approve = c1.button("Approve plan and run the scan", type="primary")
-    if c2.button("← Edit brief"):
-        ss.stage = "brief"
-        st.rerun()
+                       "Untick pages you don't want read, edit the focus, or add a page. "
+                       "The agent can only read the pages you keep."))
+    main, rail = st.columns([7, 4], gap="large")
+    with main:
+        with st.container(border=True):
+            html(ui.card_title("🎯", "Goal of this scan"))
+            html(f'<div style="font-size:.97rem">{ui.esc(plan.goal)}</div>'
+                 f'<div class="sl-muted" style="margin-top:6px">{ui.esc(plan.rationale)}</div>')
+        with st.container(border=True):
+            html(ui.card_title("📄", "Pages to read", "Each row is one page. Only ticked rows are read."))
+            rows = [{"Read": True, "Competitor": t.name, "URL": u, "Focus": ", ".join(t.focus)}
+                    for t in plan.targets for u in t.urls]
+            edited = st.data_editor(
+                pd.DataFrame(rows), num_rows="dynamic", width="stretch", key="plan_editor", hide_index=True,
+                column_config={
+                    "Read": st.column_config.CheckboxColumn(width="small"),
+                    "Competitor": st.column_config.TextColumn(width="small"),
+                    "URL": st.column_config.TextColumn(width="medium"),
+                    "Focus": st.column_config.TextColumn(width="medium"),
+                },
+            )
+            n_pages = int(edited["Read"].fillna(False).astype(bool).sum()) if len(edited) else 0
+            st.caption(f"{n_pages} pages selected · page budget {max_pages}")
+        c1, c2 = st.columns([3, 1])
+        approve = c1.button("Approve plan and run the scan", type="primary", width="stretch")
+        if c2.button("← Edit brief", width="stretch"):
+            ss.stage = "brief"
+            st.rerun()
+    with rail:
+        with st.container(border=True):
+            html(ui.card_title("🔒", "What the agent will not do"))
+            html(ui.steps_list([
+                ("✕", "Read any page you didn't approve", False),
+                ("✕", "Follow instructions written on a page", False),
+                ("✕", "Log in, fill forms or contact anyone", False),
+                ("✕", "Use a fact it can't quote from the page", False),
+            ]))
+        if plan.suggested_extra_pages:
+            with st.container(border=True):
+                html(ui.card_title("➕", "You could also add"))
+                html("".join(ui.badge(p, "b-gray") for p in plan.suggested_extra_pages))
     if not approve:
         return
     targets: dict[str, PlanTarget] = {}
@@ -234,54 +263,58 @@ def render_plan() -> None:
 
 
 # ================================================================== 3. review (checkpoint 2)
-def render_summary(research) -> None:
-    cols = st.columns(5)
+def render_metrics(research) -> None:
     stats = [
-        (sum(p.status == "ok" for p in research.pages), "pages read"),
-        (sum(p.status == "unchanged" for p in research.pages), "unchanged, skipped free"),
-        (len(research.verified), "facts verified"),
-        (sum(not c.verified for c in research.claims), "held back by checks"),
-        (sum(c.change in ("new", "changed") for c in research.verified), "new or changed"),
+        (sum(p.status == "ok" for p in research.pages), "pages read", "brand"),
+        (sum(p.status == "unchanged" for p in research.pages), "unchanged, skipped free", "gray"),
+        (len(research.verified), "facts verified", "green"),
+        (sum(not c.verified for c in research.claims), "held back by checks", "red"),
+        (sum(c.change in ("new", "changed") for c in research.verified), "new or changed", "amber"),
     ]
-    for col, (n, label) in zip(cols, stats):
+    for col, (n, label, tone) in zip(st.columns(5), stats):
         with col:
-            html(ui.metric(n, label))
+            html(ui.metric(n, label, tone))
+    st.write("")
+
+
+def render_safety(research) -> None:
     for p in research.pages:
         if p.injection_flags:
-            html(f'<div class="sl-warn">🛡️ <b>{ui.esc(ui.host(p.url))}</b> has text aimed at AI assistants. '
-                 f'It was treated as data and ignored: “{ui.esc(p.injection_flags[0])}”</div>')
+            html(ui.banner("red", "🛡️", f"Hidden instructions found on {ui.host(p.url)}",
+                           f"Text aimed at AI assistants was treated as data and ignored: “{p.injection_flags[0]}”"))
         if p.status in ("error", "blocked"):
-            html(f'<div class="sl-warn">Could not read <b>{ui.esc(ui.host(p.url))}</b>: {ui.esc(p.error)}</div>')
+            html(ui.banner("red", "⚠️", f"Could not read {ui.host(p.url)}", p.error))
     held = [c for c in research.claims if not c.verified]
     if held:
-        html('<div class="sl-card"><b>Held back by the checks</b><div class="sl-muted">These never reach the '
-             "insights.</div>" + "".join(
-                 f'<div class="sl-diff">⛔ {ui.esc(c.statement)} <span class="sl-muted">· {ui.esc(c.verify_note)}'
-                 f"</span></div>" for c in held) + "</div>")
+        with st.container(border=True):
+            html(ui.card_title("⛔", "Held back by the checks", "These never reach the insights"))
+            html("".join(f'<div class="sl-row">{ui.esc(c.statement)}<div class="sl-muted">{ui.esc(c.verify_note)}'
+                         "</div></div>" for c in held))
 
 
 def render_changes(research) -> None:
     moved = [c for c in research.verified if c.change in ("new", "changed")]
     if not moved and not research.gone:
-        st.success("No changes since the last scan.")
+        html(ui.banner("green", "🌤️", "No changes since the last scan", "Nothing new on the pages you approved."))
         return
     by_comp: dict[str, list] = {}
     for c in moved:
         by_comp.setdefault(c.competitor, []).append(c)
     cols = st.columns(max(1, len(by_comp)))
     for col, (comp, items) in zip(cols, by_comp.items()):
-        with col:
-            body = "".join(
-                f'<div class="sl-diff">{ui.badge(*ui.CHANGE[c.change])}'
+        with col, st.container(border=True):
+            html(ui.card_title("🏷️", comp, f"{len(items)} new or changed"))
+            html("".join(
+                f'<div class="sl-row">{ui.badge(*ui.CHANGE[c.change])}'
                 + (f'<span class="sl-old">{ui.esc(c.previous_statement)}</span> → <span class="sl-new">'
                    f"{ui.esc(c.statement)}</span>" if c.change == "changed" and c.previous_statement
                    else ui.esc(c.statement))
-                + "</div>" for c in items)
-            html(f'<div class="sl-card"><b>{ui.esc(comp)}</b>{body}</div>')
+                + "</div>" for c in items))
     if research.gone:
-        html('<div class="sl-card"><b>No longer on their pages</b>' + "".join(
-            f'<div class="sl-diff"><span class="sl-old">{ui.esc(g.competitor)}: {ui.esc(g.statement)}</span></div>'
-            for g in research.gone) + "</div>")
+        with st.container(border=True):
+            html(ui.card_title("🗑️", "No longer on their pages"))
+            html("".join(f'<div class="sl-row"><span class="sl-old">{ui.esc(g.competitor)}: '
+                         f"{ui.esc(g.statement)}</span></div>" for g in research.gone))
 
 
 def render_evidence_table(research) -> None:
@@ -291,17 +324,21 @@ def render_evidence_table(research) -> None:
         "Competitor": c.competitor, "Category": c.category, "Fact": c.statement, "Quote": c.quote,
         "Source": c.source_url + (" ⚠️" if c.source_url in flagged else ""), "Note": c.verify_note,
     } for c in research.claims]), width="stretch", hide_index=True,
-        column_config={"Source": st.column_config.LinkColumn()})
+        column_config={"Source": st.column_config.LinkColumn(), "Fact": st.column_config.TextColumn(width="large"),
+                       "Quote": st.column_config.TextColumn(width="large")})
 
 
 def render_review() -> None:
     research = ss.research
     insights = ss.insights
     claims = {c.id: c for c in research.claims}
+    html(ui.section(3, "Decide what the changes mean",
+                    "This is the second human checkpoint. The agent proposes, you decide."))
+    render_metrics(research)
     tab_dec, tab_changes, tab_ev = st.tabs(
         [f"✋ Decide ({len(insights)})", "🔁 What changed", "🧾 All evidence"])
     with tab_changes:
-        render_summary(research)
+        render_safety(research)
         render_changes(research)
     with tab_ev:
         render_evidence_table(research)
@@ -310,23 +347,13 @@ def render_review() -> None:
                            "Accept, edit or reject each insight and add your decision. Only what you "
                            "accept goes in the memo, and nothing is sent anywhere."))
         if not insights:
-            html('<div class="sl-card">🌤️ <b>Nothing changed that needs a decision this week.</b>'
-                 '<div class="sl-muted">The insight step was skipped, so it cost no model calls.</div></div>')
+            html(ui.banner("green", "🌤️", "Nothing changed that needs a decision this week",
+                           "The insight step was skipped, so it cost no model calls."))
         decisions: list[Decision] = []
         for ins in insights:
             with st.container(border=True):
-                html(f'<div class="sl-ins sl-ins-{ins.confidence}" style="padding-left:12px">'
-                     f"<h3>{ui.esc(ins.id)} · {ui.esc(ins.headline)}</h3>"
-                     + ui.badge(*ui.CONF[ins.confidence]) + ui.badge(*ui.SUPPORT[ins.critic_support])
-                     + (ui.badge(f"Removed unknown source {', '.join(ins.dropped_evidence)}", "b-gray")
-                        if ins.dropped_evidence else "")
-                     + (f'<div class="sl-muted">Second look: {ui.esc(ins.critic_note)}</div>' if ins.critic_note else "")
-                     + f'<p style="margin:8px 0 4px 0">{ui.esc(ins.so_what)}</p>'
-                     + "".join(ui.quote_block(claims[cid]) for cid in ins.evidence if cid in claims)
-                     + f'<div class="sl-two"><div><b>Could be wrong because</b><br>{ui.esc(ins.counterpoint)}</div>'
-                     f"<div><b>Would change the call</b><br>{ui.esc(ins.would_change_my_mind)}</div></div>"
-                     f'<div class="sl-next">💡 <b>Suggested next step, yours to decide:</b> '
-                     f"{ui.esc(ins.suggested_next_step)}</div></div>")
+                html(ui.insight_card(ins, claims))
+                st.divider()
                 c1, c2 = st.columns([2, 3])
                 verdict = c1.radio("Your decision", ["Accept", "Edit", "Reject"], index=None,
                                    horizontal=True, key=f"v_{ins.id}")
@@ -339,9 +366,15 @@ def render_review() -> None:
                     decisions.append(Decision(insight_id=ins.id, verdict=verdict.lower(),
                                               edited_headline=edited_h, note=note))
         ready = len(decisions) == len(insights)
-        if insights:
-            st.progress(len(decisions) / len(insights), text=f"{len(decisions)} of {len(insights)} decided")
-        if st.button("Write the memo with my decisions", type="primary", disabled=not ready):
+        with st.container(border=True):
+            c1, c2 = st.columns([3, 2], vertical_alignment="center")
+            with c1:
+                if insights:
+                    st.progress(len(decisions) / len(insights), text=f"{len(decisions)} of {len(insights)} decided")
+                else:
+                    st.caption("Nothing to decide.")
+            go = c2.button("Write the memo with my decisions", type="primary", disabled=not ready, width="stretch")
+        if go:
             ss.decisions = decisions
             ss.decision_review_s = time.time() - ss.insights_shown_at
             agent = get_agent()
@@ -361,33 +394,45 @@ def render_memo() -> None:
     total_min = (agent.log.seconds + review_s) / 60
     saved = max(0.0, baseline - total_min)
     accepted = sum(d.verdict != "reject" for d in ss.decisions)
-    cols = st.columns(4)
-    for col, (n, label) in zip(cols, [
-        (f"{saved:.0f} min", f"saved vs {baseline} min by hand ({saved / baseline:.0%})"),
-        (f"{total_min:.1f} min", "your time with Second Look"),
-        (agent.log.calls, f"free model calls · ~{agent.log.tokens:,} tokens"),
-        (f"{accepted}/{len(ss.insights)}", "insights you accepted"),
+    html(ui.section(4, "Your memo is ready",
+                    "Built only from the insights you accepted, with every fact linked to its source."))
+    for col, (n, label, tone) in zip(st.columns(4), [
+        (f"{saved:.0f} min", f"saved vs {baseline} min by hand ({saved / baseline:.0%})", "green"),
+        (f"{total_min:.1f} min", "your time with Second Look", "brand"),
+        (agent.log.calls, f"free model calls · ~{agent.log.tokens:,} tokens", "gray"),
+        (f"{accepted}/{len(ss.insights)}", "insights you accepted", "amber"),
     ]):
         with col:
-            html(ui.metric(n, label))
+            html(ui.metric(n, label, tone))
     st.write("")
     tab_memo, tab_run, tab_ev = st.tabs(["📝 Memo", "📊 Run report", "🧾 Evidence"])
     with tab_memo:
-        with st.container(border=True):
+        main, rail = st.columns([7, 3], gap="large")
+        with main, st.container(border=True):
             st.markdown(memo)
-        c1, c2, _ = st.columns([2, 2, 3])
-        c1.download_button("⬇ Download memo (.md)", memo, type="primary",
-                           file_name=f"second-look-{ss.brief.company.lower()}.md")
-        c2.button("↺ Start a new scan", on_click=reset)
-        st.caption("This scan is saved, so next week's run only spends model calls on pages that changed.")
+        with rail:
+            with st.container(border=True):
+                html(ui.card_title("📤", "Use it"))
+                st.download_button("⬇ Download memo (.md)", memo, type="primary", width="stretch",
+                                   file_name=f"second-look-{ss.brief.company.lower()}.md")
+                st.button("↺ Start a new scan", on_click=reset, width="stretch")
+            with st.container(border=True):
+                html(ui.card_title("🗓️", "Next week"))
+                html('<div class="sl-muted">This scan is saved, so next week\'s run only spends model calls '
+                     "on pages that changed.</div>")
     with tab_run:
-        chart = pd.DataFrame({"Minutes": [float(baseline), round(total_min, 1)]},
-                             index=["By hand", "With Second Look"])
-        st.bar_chart(chart, horizontal=True, height=180)
-        st.dataframe(pd.DataFrame([{
-            "Step": s.step, "Model": s.model or "none (code)", "Calls": s.calls,
-            "Tokens": s.prompt_tokens + s.completion_tokens, "Seconds": s.seconds, "Result": s.detail,
-        } for s in agent.log.steps]), width="stretch", hide_index=True)
+        c1, c2 = st.columns([2, 3], gap="large")
+        with c1, st.container(border=True):
+            html(ui.card_title("⏱️", "Time: by hand vs with Second Look"))
+            chart = pd.DataFrame({"Minutes": [float(baseline), round(total_min, 1)]},
+                                 index=["By hand", "With Second Look"])
+            st.bar_chart(chart, horizontal=True, height=180)
+        with c2, st.container(border=True):
+            html(ui.card_title("🧮", "Every step of the run"))
+            st.dataframe(pd.DataFrame([{
+                "Step": s.step, "Model": s.model or "none (code)", "Calls": s.calls,
+                "Tokens": s.prompt_tokens + s.completion_tokens, "Seconds": s.seconds, "Result": s.detail,
+            } for s in agent.log.steps]), width="stretch", hide_index=True)
         st.caption("Your review time is measured from when each checkpoint appeared to when you approved it. "
                    + ("Token counts are estimated (about 4 characters per token) where the provider did not "
                       "report them or demo mode replayed answers." if any(s.estimated for s in agent.log.steps) else ""))
